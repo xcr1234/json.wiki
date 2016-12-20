@@ -1,5 +1,9 @@
 **版权所有，转载请注明来源！**
 
+当每次进入一个`ObjectContext`，也就是一个{...}的时候，就意味着有一个新的JsonObject要被产生了。因此new一个JsonObject，并将它放到property中；之后便是对这个JsonObject内容的处理。
+`ObjectContext`是由若干个`PairContext`组成的（pair是key:value的形式）。每一个pair就是JsonObject中的一个键值对。在pair中，我们可以拿到它的STRING() [代表键]、`ValueContext`（代表值）。
+而`ValueContext`值可能是多种情况，包括number、boolean、string、JsonObject、JsonArray等，因此，需要再借助一个property来处理这些值。
+
 `JsonObjectListener`的源码如下：
 
 ```java
